@@ -37,6 +37,9 @@ public:
 
     void removeNote(NoteId id);
 
+    // Drops everything. Used when rebuilding the index from storage.
+    void clear();
+
     // Exact term lookup. Returns nullptr when the term appears in no note.
     const std::vector<Posting>* postingsFor(const std::string& term) const;
 

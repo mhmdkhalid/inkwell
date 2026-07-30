@@ -60,6 +60,12 @@ void InvertedIndex::removeNote(NoteId id) {
     docLengths_.erase(id);
 }
 
+void InvertedIndex::clear() {
+    index_.clear();
+    docLengths_.clear();
+    noteTerms_.clear();
+}
+
 const std::vector<Posting>* InvertedIndex::postingsFor(const std::string& term) const {
     const auto it = index_.find(term);
     return it == index_.end() ? nullptr : &it->second;
