@@ -34,8 +34,30 @@ target_link_libraries(inkwell_storage PUBLIC inkwell_core Qt6::Sql)
 # ---------------------------------------------------------------------------
 # Application
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# inkwell_ui -- widgets and the list model.
+# A library rather than loose files in the executable, so tooling can construct
+# the window without going through main().
+# ---------------------------------------------------------------------------
+add_library(inkwell_ui STATIC
+    src/ui/MainWindow.cpp
+    src/ui/MainWindow.h
+    src/ui/NoteListModel.cpp
+    src/ui/NoteListModel.h
+)
+target_link_libraries(inkwell_ui PUBLIC inkwell_core Qt6::Widgets)
+
+# ---------------------------------------------------------------------------
+# Application -- main() only wires the pieces together
+# ---------------------------------------------------------------------------
 qt_add_executable(inkwell src/main.cpp)
-target_link_libraries(inkwell PRIVATE inkwell_storage Qt6::Widgets)
+target_link_libraries(inkwell PRIVATE inkwell_ui inkwell_storage)
+
+# ---------------------------------------------------------------------------
+# Developer utility: renders the window with sample notes to PNG for the README.
+# ---------------------------------------------------------------------------
+qt_add_executable(make_screenshot tools/make_screenshot.cpp)
+target_link_libraries(make_screenshot PRIVATE inkwell_ui inkwell_storage)
 
 # ---------------------------------------------------------------------------
 # Tests -- one executable per unit, registered with CTest
