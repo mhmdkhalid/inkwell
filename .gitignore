@@ -1,0 +1,23 @@
+# Build output
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+CMakeLists.txt.user*
+
+# Compiled artefacts
+*.o
+*.obj
+*.exe
+*.out
+*.app
+
+# Local database created at runtime
+*.db
+*.sqlite
