@@ -4,6 +4,12 @@ A desktop note-taking application in C++ and Qt 6, built around a full-text
 search index written from scratch — an inverted index with TF-IDF ranking and
 prefix matching, rather than a linear scan or SQLite's built-in FTS.
 
+> **How this was built:** the code in this repository was written by an AI coding
+> assistant (Claude Code), not by me. I use the project to learn how its
+> algorithms and tools work. Code I wrote myself is in
+> [Student-Management](https://github.com/mhmdkhalid/Student-Management) and
+> [Patient-Queue-Management](https://github.com/mhmdkhalid/Patient-Queue-Management).
+
 ![Inkwell main window](docs/screenshot-main.png)
 
 Typing a partial word narrows the list immediately — `inde` already finds
@@ -107,9 +113,9 @@ appearing in a single note points straight at it. Multi-term queries use AND —
 every term must match — and scores are summed across terms.
 
 **Why not SQLite FTS5?** SQLite ships a full-text search extension that would
-have handled all of this. Building it by hand was the point of the project: I
-wanted to implement the data structure rather than call one. It also gave direct
-control over ranking and prefix behaviour. In production I would use FTS5.
+have handled all of this. Building the index instead of calling one was the
+point of the project: it shows how the data structure works. It also gave direct
+control over ranking and prefix behaviour. In production, FTS5 is the right choice.
 
 ## Testing
 
