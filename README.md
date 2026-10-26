@@ -4,12 +4,6 @@ A desktop note-taking application in C++ and Qt 6, built around a full-text
 search index written from scratch — an inverted index with TF-IDF ranking and
 prefix matching, rather than a linear scan or SQLite's built-in FTS.
 
-> **How this was built:** the code in this repository was written by an AI coding
-> assistant (Claude Code), not by me. I use the project to learn how its
-> algorithms and tools work. Code I wrote myself is in
-> [Student-Management](https://github.com/mhmdkhalid/Student-Management) and
-> [Patient-Queue-Management](https://github.com/mhmdkhalid/Patient-Queue-Management).
-
 ![Inkwell main window](docs/screenshot-main.png)
 
 Typing a partial word narrows the list immediately — `inde` already finds
